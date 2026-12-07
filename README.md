@@ -64,6 +64,13 @@ It provides published Frakment skills from a signed release manifest and can gen
 
 Custom registries are not covered by Frakment's Sigstore signature policy. Published Skills continue to come from Frakment's signed release manifest.
 
+For a custom registry only, set `MCP_CACHE_TTL` to a whole number from `1` to
+`60` (seconds) to reuse the component index within one server process. Unset,
+`0`, or an invalid value disables caching. After expiry, the next index read
+fetches again; a failed refresh does not serve stale data. Only list, search,
+and install-command lookup use this cache. Official verification, component
+payloads, and skills are unchanged.
+
 ## Development
 
 ```bash
